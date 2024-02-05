@@ -2,7 +2,7 @@
 
 ### [訓練規劃與摘要](https://github.com/wycmaker/Full-StackTutorial/wiki/01:-%E8%A8%93%E7%B7%B4%E8%A6%8F%E5%8A%83%E8%88%87%E6%91%98%E8%A6%81)
 
-### [前言](https://github.com/wycmaker/Full-StackTutorial/wiki/02:-%E5%89%8D%E8%A8%80)
+### [前置準備](https://github.com/wycmaker/Full-StackTutorial/wiki/02:-%E5%89%8D%E7%BD%AE%E6%BA%96%E5%82%99)
 
 ## 前端
 ### [Course01: Vue3入門介紹](https://github.com/wycmaker/Full-StackTutorial/wiki/Course1%E2%80%9001:-Vue3%E5%85%A5%E9%96%80%E4%BB%8B%E7%B4%B9)

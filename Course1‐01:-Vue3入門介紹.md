@@ -82,6 +82,14 @@ vue create vue-cli
 
 ## Vue CLI與Vite的差異
 
+> Vue CLI建構專案流程圖
+
+![YnLilCd](https://github.com/wycmaker/Full-StackTutorial/assets/55441312/2ac17074-5db9-47e2-b98b-c7296089ed8c)
+
+> Vite建構專案流程圖
+
+![KJdAe77](https://github.com/wycmaker/Full-StackTutorial/assets/55441312/6c43e763-0d32-487f-ac30-48c70b55094f)
+
 |      |  Vue CLI   | Vite  |
 |  :----:  |  :----:  | :----:  |
 | 開發伺服器  | webpack  | esbuild + vite |
@@ -92,9 +100,26 @@ vue create vue-cli
 | Vue版本  | Vue2 + Vue3  | Vue2(需額外安裝[插件](https://www.npmjs.com/package/@vitejs/plugin-vue2)) + Vue3 |
 | 未來發展性  | 低  | 高 |
 
---建構過程圖
-
 ## Vue2與Vue3的差異
+
+> 生命週期變化
+
+|  Vue 2   | Vue3  |
+|  :----:  | :----:  |
+|  ![lifecycle](https://github.com/wycmaker/Full-StackTutorial/assets/55441312/10a9f408-5a78-401c-88ac-b8a876cc5e3c) | ![lifecycle DLmSwRQE](https://github.com/wycmaker/Full-StackTutorial/assets/55441312/dda7045e-1f61-4432-8eb3-104de1179807) |
+
+> 瀏覽器兼容性
+
+* Vue2：雙向繫結的核心為[Object.defineProperty()](https://developer.mozilla.org/zh-TW/docs/Web/JavaScript/Reference/Global_Objects/Object/defineProperty)，因為元件每次渲染都是將data裡的資料通過defineProperty雙向繫結上，之前沒有後加的屬性是不會被繫結上，也就不會觸發更新渲染，因此在vue2無法實現對陣列物件的深層監聽；可兼容IE瀏覽器，ES6以上的語法可以透過[Babel](https://babeljs.io/)進行兼容性的處理。
+
+* Vue3：雙向繫結的核心為[Proxy](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Proxy)，Proxy需要的是整體，不需要關心裡面有什麼屬性，而且Proxy的配置項有13種，可以做更細緻的事情，因此在Vue3可以實現對物件或陣列的深層監聽；由於Vue3底層採用Proxy，且Proxy不相容於IE，因此Vue3直接放棄對IE的支持。
+
+> Option API 與 Composition API開發
+
+* Vue2：僅能使用`Option API`進行開發
+
+* Vue3：可同時使用`Option API`與`Composition API`進行開發，但官方推薦使用`Composition API`
+
 ## Composition API與Option API
 ## Composition API + <script setup>
 # 課後練習

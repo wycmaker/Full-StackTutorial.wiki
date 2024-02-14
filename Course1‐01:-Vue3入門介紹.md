@@ -120,7 +120,16 @@ vue create vue-cli
 
 * Vue3：可同時使用`Option API`與`Composition API`進行開發，但官方推薦使用`Composition API`
 
+> 共用方法撰寫方式
+
+* Vue2：採用[mixins](https://v2.cn.vuejs.org/v2/guide/mixins.html)可將多個組件共用的變數與方法獨立出來寫成Mixins，後續在使用到的組件中做引入的動作
+
+* Vue3：採用[Composables](https://vuejs.org/guide/reusability/composables)可將多個組件共用的變數與方法獨立出來寫成Composables，後續在使用到的組件中做引入的動作
+
 ## Composition API與Option API
+
+
+
 ## Composition API + <script setup>
 # 課後練習
 1. 以Vite建立一個基於Vue3的前端專案

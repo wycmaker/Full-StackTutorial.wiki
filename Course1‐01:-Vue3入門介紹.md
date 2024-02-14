@@ -128,9 +128,20 @@ vue create vue-cli
 
 ## Composition API與Option API
 
+* Option API：使用程式的性質將整體邏輯區分為不同區塊，例如：`data`、`mounted`、`methods`、`computed`、`watch`等等，若組件複雜度高的話，維護時容易發生需要一直上下查找對應的data與使用到的method，不利於後續維護
 
+* Composition API：可使用功能的邏輯將整體程式區分為不同區塊，例如：區塊A為查詢資料，則將查詢條件用的的變數、函式寫在一起；區塊B為修改頁面資料，則可將修改會用到的變數與資料放在一起，由於是以整體功能做程式的切分，可以將一個完整頁面的邏輯切分為多個不同的區塊，並提取出共用的功能區塊進行複用；在維護上因整體邏輯用到的變數與函式寫在一塊，因此會較容易進行維護。
 
-## Composition API + <script setup>
+* setup語法糖：由於使用`Composition API`會將變數與函式都寫在`setup`函式中，在透過return將變數與函數綁定至`template`上做使用，當頁面的變數與函式過多時，容易發生忘記return的情形，因此vue3提供的`setup`語法糖；`setup語法糖的使用方式為在`script`標籤加上`setup`的tag，在此區塊內可以直接進行變數的宣告與函式的定義，無須進行return即可在`template`標籤內使用變數與函式，因此程式碼會較為簡潔
+
+> 概念圖
+
+![1652174208](https://github.com/wycmaker/Full-StackTutorial/assets/55441312/2a8a5e7f-c3c1-45c8-a335-3ae02a834b46)
+
+> 實際程式撰寫範例
+
+![1707926355912](https://github.com/wycmaker/Full-StackTutorial/assets/55441312/3c56ac70-50e2-4485-8393-9ad76c108c56)
+
 # 課後練習
 1. 以Vite建立一個基於Vue3的前端專案
 2. 用Option API、Composition API、<script setup>分別建立一個組件

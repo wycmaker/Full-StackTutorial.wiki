@@ -131,7 +131,7 @@ Directive(指令)為帶有`v-`前輟的特殊attribute，在Vue中提供許多�
 
 ```Javascript
 // text = "<h1>Hellow</h1><p>I'm superman.</p>"
-<div v-html="text"></h1>
+<div v-html="text"></div>
 ```
 
 ## 響應式數據(ref、reactive)介紹

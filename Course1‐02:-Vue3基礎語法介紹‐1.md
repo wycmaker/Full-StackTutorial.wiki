@@ -166,11 +166,34 @@ number = 2  // 在script區塊內數值可正常更新，由於失去的響應�
 
 const idArr = ref([0, 1, 2])  //陣列
 
-const obj = ref({ brand: 'Audi', Price: 2000000 })  //物件
+const obj = ref({ brand: 'Audi', price: 2000000 })  //物件
 
 ```
 
 > reactive介紹
+
+`reactive`僅能用於宣告物件與陣列的響應式數據，宣告後會轉為Proxy物件，賦值的方式與`ref`不同，區分為單一屬性的變更與整個物件或陣列的變更；單一屬性的變更採直接更新對應的value；整個物件或陣列的變更則需要透過`Object.assign(...)`來作賦值，才能確保其響應式的效果
+
+```JavaScript
+
+const number = reactive(0)  // 一般數值型態會報錯
+
+const idArr = reactive([0, 1, 2])  //陣列
+
+const obj = reactive({ brand: 'Audi', price: 2000000 }) //物件
+
+obj.brand = 'Benz'  // 修改單一屬性
+
+
+// 以下為錯誤的賦值方式
+
+Object.assign(obj, { brand: 'Benz', price: 2500000 })  // 替換整個物件
+
+obj = { brand: 'Benz', price: 2500000 }  // 直接賦值會失去響應式
+
+obj = reactive({ brand: 'Benz', price: 2500000 })  // 雖然宣告為reactive，但與原始物件不同，也會失去響應式效果
+
+```
 
 ## 計算屬性(Computed)介紹
 

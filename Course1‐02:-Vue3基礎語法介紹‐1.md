@@ -154,7 +154,7 @@ Directive(指令)為帶有`v-`前輟的特殊attribute，在Vue中提供許多�
 
 > ref介紹
 
-在官方文件中表示使用Composition API時，建議使用`ref`作為響應式數據變數的宣告，`ref`可同時用於一般數值型態、陣列、物件；更新數值時，需用`.value`來做數值的更新，才能確保該數據資料繼續保持響應式數據的特性。
+在[官方文件](https://cn.vuejs.org/guide/essentials/reactivity-fundamentals.html#ref)中表示使用Composition API時，建議使用`ref`作為響應式數據變數的宣告，`ref`可同時用於一般數值型態、陣列、物件；更新數值時，需用`.value`來做數值的更新，才能確保該數據資料繼續保持響應式數據的特性。
 
 ```JavaScript
 

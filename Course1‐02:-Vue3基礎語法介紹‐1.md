@@ -3,7 +3,6 @@
 * Directive介紹
 * 響應式數據(ref、reactive)介紹
 * 計算屬性(Computed)介紹
-* 事件綁定、修飾符(Modifiers)介紹
 
 # 內文
 
@@ -216,7 +215,5 @@ const bindValue = computed({
 })
 
 ```
-
-## 事件綁定、修飾符(Modifiers)介紹
 
 # 課後練習

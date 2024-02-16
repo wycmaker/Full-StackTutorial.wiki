@@ -4,8 +4,7 @@
 * 響應式數據(ref、reactive)介紹
 * 計算屬性(Computed)介紹
 * 事件綁定、修飾符(Modifiers)介紹
-* 監聽器(Wacth、WatchEffect)介紹
-* 生命週期介紹
+
 # 內文
 
 ## 模板語法介紹
@@ -172,7 +171,7 @@ const obj = ref({ brand: 'Audi', price: 2000000 })  //物件
 
 > reactive介紹
 
-`reactive`僅能用於宣告物件與陣列的響應式數據，宣告後會轉為Proxy物件，賦值的方式與`ref`不同，區分為單一屬性的變更與整個物件或陣列的變更；單一屬性的變更採直接更新對應的value；整個物件或陣列的變更則需要透過`Object.assign(...)`來作賦值，才能確保其響應式的效果
+[reactive](https://cn.vuejs.org/guide/essentials/reactivity-fundamentals.html#reactive)僅能用於宣告物件與陣列的響應式數據，宣告後會轉為Proxy物件，賦值的方式與`ref`不同，區分為單一屬性的變更與整個物件或陣列的變更；單一屬性的變更採直接更新對應的value；整個物件或陣列的變更則需要透過`Object.assign(...)`來作賦值，才能確保其響應式的效果
 
 ```JavaScript
 
@@ -197,10 +196,27 @@ obj = reactive({ brand: 'Benz', price: 2500000 })  // 雖然宣告為reactive，
 
 ## 計算屬性(Computed)介紹
 
+雖然Vue的模板語法中可以撰寫JavaScript的邏輯，但當邏輯過於複雜或長度過長時，對於頁面的維護上較為不易，因此這類情況通常採用計算屬性([Computed](https://cn.vuejs.org/guide/essentials/computed.html))來處理；Vue的模板語法中可以將複雜邏輯提取成方法，計算屬性與方法的最大差別為計算屬性可以緩存狀態，當計算屬性關連到的響應式數據被更新時，才會觸發計算屬性的更新，呼叫多次時，僅會執行一次Getter的函數；方法則無緩存功能，在頁面上若多次被使用，就會執行多次方法，因此若為重複內容的邏輯需顯示在畫面上，較為推薦使用計算屬性。
+
+```JavaScript
+
+// 單純只有getter的計算屬性
+const isOldMan = computed(() => {
+  return age.value > 60
+})
+
+// 同時使用getter與setter
+const bindValue = computed({
+  get() {
+    return age.value
+  },
+  set(newValue) {
+    age.value = newValue
+  }
+})
+
+```
+
 ## 事件綁定、修飾符(Modifiers)介紹
-
-## 監聽器(Wacth、WatchEffect)介紹
-
-## 生命週期介紹
 
 # 課後練習

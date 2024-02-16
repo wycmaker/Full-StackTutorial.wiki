@@ -136,6 +136,42 @@ Directive(指令)為帶有`v-`前輟的特殊attribute，在Vue中提供許多�
 
 ## 響應式數據(ref、reactive)介紹
 
+> MVVM(Model-View-ViewModel)架構
+
+由數據來驅動 View 的更新，當資料改變時，UI 自動更新，也可透過UI上的操作來觸發ViewModel的更新，再反饋回View的呈現。
+
+![cce6ef00-f629-11ea-8b0c-08aa05ec3952](https://github.com/wycmaker/Full-StackTutorial/assets/55441312/a132bd45-352c-48ba-83a4-5bca62246345)
+
+> Vue中的MVVM
+
+* View：在SFC中的Template區塊
+
+* ViewModel：定義為`ref`、`reactive`的變數
+
+* Model：從外部檔案或API取得的資料
+
+透過`ref`、`reactive`可實現資料更新時，自動同步更新頁面呈現內容的功能
+
+> ref介紹
+
+在官方文件中表示使用Composition API時，建議使用`ref`作為響應式數據變數的宣告，`ref`可同時用於一般數值型態、陣列、物件；更新數值時，需用`.value`來做數值的更新，才能確保該數據資料繼續保持響應式數據的特性。
+
+```JavaScript
+
+const number = ref(0)  // 一般數值型態
+
+number.value = 1  // 修改數值時需用.value進行賦值
+
+number = 2  // 在script區塊內數值可正常更新，由於失去的響應式的特性，因此畫面不會更新
+
+const idArr = ref([0, 1, 2])  //陣列
+
+const obj = ref({ brand: 'Audi', Price: 2000000 })  //物件
+
+```
+
+> reactive介紹
+
 ## 計算屬性(Computed)介紹
 
 ## 事件綁定、修飾符(Modifiers)介紹

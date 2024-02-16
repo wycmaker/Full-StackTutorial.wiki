@@ -217,3 +217,9 @@ const bindValue = computed({
 ```
 
 # 課後練習
+
+1. 練習ref與reactive變數宣告與更新變數值的方法
+
+2. 實作一個簡單的計算屬性(computed)範例並比較其與方法(method)的差異
+
+3. 使用`v-if`與`v-for`進行畫面的渲染

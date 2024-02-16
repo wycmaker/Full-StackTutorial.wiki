@@ -13,7 +13,7 @@ Vite是一種新型態的前端建構工具，與Webpack扮演相同的角色，
 
 > 專案建立
 ```powsershell
-vue create vue-cli
+npm create vite@latest
 ```
 
 > 選擇開發語言(Vue)

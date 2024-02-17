@@ -182,10 +182,9 @@ const obj = reactive({ brand: 'Audi', price: 2000000 }) //物件
 
 obj.brand = 'Benz'  // 修改單一屬性
 
+Object.assign(obj, { brand: 'Benz', price: 2500000 })  // 替換整個物件
 
 // 以下為錯誤的賦值方式
-
-Object.assign(obj, { brand: 'Benz', price: 2500000 })  // 替換整個物件
 
 obj = { brand: 'Benz', price: 2500000 }  // 直接賦值會失去響應式
 

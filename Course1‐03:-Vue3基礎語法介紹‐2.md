@@ -466,11 +466,118 @@
 
 ```JavaScript
 
+<template>
+  <div>
+    <h1>{{ person.name }} is {{ person.age }} years old</h1>
+    <button @click="changeName">更改名字</button>
+    <button @click="changeAge">更改年齡</button>
+    <button @click="changeHeight">變矮</button>
+    <button @click="changePerson">換人</button>
+  </div>
+</template>
+
+<script setup>
+  import { reactive, watch } from 'vue'
+
+  const person = reactive({
+    name: 'Jackson',
+    gender: 'male',
+    age: 26,
+    shape: {
+      height: 178,
+      weight: 70
+    }
+  })
+
+  const changeName = () => {
+    person.name = 'Alex'
+  }
+
+  const changeAge = () => {
+    person.age++
+  }
+
+  const changeHeight = () => {
+    person.shape.height = 175
+  }
+
+  const changePerson = () => {
+    Object.assign(person, { name: 'Ben', gender: 'male', age: 30, shape: { height: 169, weight: 75 } })
+  }
+
+  // 監聽name屬性變更
+  watch(() => person.name, (newValue, oldValue) => {
+    console.log('watch name', newValue, oldValue)
+  })
+
+  // 監聽age屬性變更
+  watch(() => person.age, (newValue, oldValue) => {
+    console.log('watch age', newValue, oldValue)
+  })
+
+  // 監聽height屬性變化
+  watch(() => person.shape.height, (newValue, oldValue) => {
+    console.log('watch height', newValue, oldValue)
+  })
+
+  // 透過getter函數監聽整體物件，須設定為deep深度監聽替換物件時才會觸發
+  watch(() => person, (newValue, oldValue) => {
+    console.log('watch all', newValue, oldValue)
+  }, {
+    deep: true
+  })
+
+  // reactive預設進行深度監聽
+  watch(person, (newValue, oldValue) => {
+    console.log('watch all deep', newValue, oldValue)
+  })
+
+</script>
+
 ```
 
 ### 監聽由1~3任意組合而成的陣列
 
 ```Javascript
+
+<template>
+  <div>
+    <h2>點擊次數：{{ sum }}</h2>
+    <button @click="addHitCount">點擊</button>
+    <h2>The brand of Jackson's Car is {{ car.brand }}, it cost {{ car.price }}, it's {{ car.color }} car.</h2>
+    <button @click="changeColor">變換顏色</button>
+    <button @click="costPrice">折舊</button>
+  </div>
+</template>
+
+<script setup>
+  import { ref, reactive, watch } from 'vue'
+
+  const sum = ref(0)
+
+  const car = reactive({
+    brand: 'kia',
+    price: 1200000,
+    color: 'white'
+  })
+
+  const addHitCount = () => {
+    sum.value++
+  }
+
+  const changeColor = () => {
+    car.color = 'black'
+  }
+
+  const costPrice = () => {
+    car.price -= 50000
+  }
+
+  watch([sum, car, () => car.color], (newValue, oldValue) => {
+    console.log(newValue, oldValue)
+  })
+
+</script>
 
 ```
 

@@ -696,6 +696,32 @@ app.component('WatchEffectExample', WatchEffectExample)
 
 ### 組件間的溝通
 
+> 父子組件間的溝通通常都過props(屬性)與emit(事件)進行；子組件會進行props的定義，父組件再透過`v-bind`將資料傳入子組件中；父組件會事先定義好異動傳入props屬性的函數，透過`v-on`將事件綁定到子組件身上，子組件再透過emit執行對應的更新操作
 
+![semit](https://github.com/wycmaker/Full-StackTutorial/assets/55441312/1e6f4891-466a-44b2-94ce-6cac5707bad9)
+
+> 萬一屬性與事件需要跨過子組件與更下一層的組件溝通時，會透過Provide/Inject的機制進行處理；父組件會先定義好屬性與事件，並放入至Provide中；底層組件需要使用時，再透過inject的方式注入屬性與事件即可在該組件中進行使用
+
+![vue3_provide-1](https://github.com/wycmaker/Full-StackTutorial/assets/55441312/1646bc18-4aa8-46e0-9b96-2ea13fb53d58)
+
+> 另一種跨組件的提供屬性與事件的方法為使用狀態管理器，目前vue3大部分被使用的狀態管理器有Vuex與Pinia，使用狀態管理器的好處是任何組件都可以使用狀態管理器中定義好的屬性與方法，沒有前後順序的問題
+
+> Vuex運作機制
+
+![0_xxKqiZvN9LDQUG-O](https://github.com/wycmaker/Full-StackTutorial/assets/55441312/ba22efc1-677a-43c0-89cc-98c24b7931d8)
+
+> Pinia運作機制
+
+![0_A-v2bOBYw0QhtXhp](https://github.com/wycmaker/Full-StackTutorial/assets/55441312/fb44d504-d145-40e4-a896-98d6c5e631c1)
+
+> Vuex與Pinia的差異
+
+![5647d0f221c153f357a1741e7ba35926e867d6](https://github.com/wycmaker/Full-StackTutorial/assets/55441312/c7bf2dd0-0e74-49d1-8189-c99a933a8238)
 
 # 課後練習
+
+1. 練習4種情境的watch使用
+
+2. 練習watchEffect的使用
+
+3. 在同一個案例中同時使用watch與watchEffect，並比較其差異

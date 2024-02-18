@@ -673,6 +673,7 @@
 <template>
   <div style="text-align: center;">
     <watch-effect-example></watch-effect-example>
+    <component :is="WatchEffectExample"></component>
   </div>
 </template>
 

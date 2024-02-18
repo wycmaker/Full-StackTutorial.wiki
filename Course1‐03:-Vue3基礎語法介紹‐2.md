@@ -1,7 +1,6 @@
 # Outline
 
 * 監聽器(Wacth)介紹
-* 生命週期介紹與使用方式
 * 組件介紹
 
 # 內文
@@ -653,8 +652,50 @@
 
 ```
 
-## 生命週期介紹與使用方式
-
 ## 組件介紹
+
+> 在Vue中透過組件可以將頁面拆分為許多不同的區塊，並將這些區塊視為一個單元，透過不同單元可以組合出不一樣的頁面效果；拆分成組件的好處是通常一個系統會有固定的layout或類似的功能項目，將這些內容拆分為組件後，可以進行複用，可以在後續維護上降低維護的成本，避免在多個地方使用相同頁面或邏輯，卻發生有部分項目未更改到而造成Bug的情形
+
+![58p0neof](https://github.com/wycmaker/Full-StackTutorial/assets/55441312/71f4af14-bb2f-4337-a06b-47dd89ca5be7)
+
+> Vue組件的內容包含三個主要的區塊，一個template區塊負責頁面UI的呈現，一個或多個script區塊負責定義響應式數據與邏輯處理，一個或多個style區塊負責UI的美化；script區塊根據不同的情境可分為三種寫法(Option API、Composition API、Setup語法糖)；style區塊為了避免組件間CSS互相影響，通常會加入scoped或module屬性。
+
+### 組件的命名與使用方式
+
+> 通常組件的名稱會使用PascalCase(大駝峰)命名，在實際使用時會使用kebab-case(烤肉串式)命名；在使用組件時需要先進行註冊的動作，註冊的方式可以區分為區域註冊與全域註冊
+
+![1708271590957](https://github.com/wycmaker/Full-StackTutorial/assets/55441312/cdf9dfc0-315b-46b7-a9b0-ed45b4bb6294)
+
+> 區域註冊
+
+```JavaScript
+
+<template>
+  <div style="text-align: center;">
+    <watch-effect-example></watch-effect-example>
+  </div>
+</template>
+
+<script setup>
+  import WatchEffectExample from '@/components/WatchEffectExample.vue';
+</script>
+
+```
+
+> 全域註冊
+
+```JavaScript
+
+import WatchEffectExample from '@/components/WatchEffectExample.vue';
+
+const app = createApp(App)
+
+app.component('WatchEffectExample', WatchEffectExample)
+
+```
+
+### 組件間的溝通
+
+
 
 # 課後練習

@@ -275,7 +275,196 @@
 
 ### 監聽`getter`函數
 
+> 使用ref定義陣列
+
+```JavaScript
+
+<template>
+  <div>
+    <h1>ref定義陣列</h1>
+    <h2>排隊順序為：{{ orderList.join('=>') }}</h2>
+    <button @click="changeFirst">替換第一位</button>
+    <button @click="changeOrder">更改順序</button>
+    <button @click="insertPerson">插隊</button>
+    <button @click="changeAll">替換隊伍</button>
+  </div>
+</template>
+
+<script setup>
+  import { ref, watch } from 'vue'
+
+  const orderList = ref([ '小明', '小華', '小美' ])
+
+  const changeFirst = () => {
+    orderList.value[0] = '小張'
+  }
+
+  const changeOrder = () => {
+    orderList.value = orderList.value.reverse()
+  }
+
+  const insertPerson = () => {
+    orderList.value.splice(2, 0, '小李')
+  }
+
+  const changeAll = () => {
+    orderList.value = [ '小李', '小華', '小美' ]
+  }
+
+  
+  watch(() => orderList.value[0], (newValue, oldValue) => {
+    console.log('watch first', newValue, oldValue)
+  })
+
+  // 透過getter函數監聽整體物件，僅替換整體物件時才會觸發
+  watch(() => orderList.value, (newValue, oldValue) => {
+    console.log('watch all', newValue, oldValue)
+  })
+
+  // 深度監聽，有任何變更接觸發改變
+  watch(orderList, (newValue, oldValue) => {
+    console.log('watch all deep', newValue, oldValue)
+  }, {
+    deep: true
+  })
+
+</script>
+
+```
+
+> 使用reactive定義陣列
+
+``` JavaScript
+
+<template>
+  <div>
+    <h1>reactive定義陣列</h1>
+    <h2>排隊順序為：{{ orderList.map(r => r.name).join('=>') }}</h2>
+    <button @click="changeFirst">替換第一位</button>
+    <button @click="changeOrder">更改順序</button>
+    <button @click="insertPerson">插隊</button>
+    <button @click="changeAll">替換隊伍</button>
+  </div>
+</template>
+
+<script setup>
+  import { reactive, watch } from 'vue'
+
+  const orderList = reactive([ 
+    { name: '小明' }, 
+    { name: '小華' } , 
+    { name: '小美' } ])
+
+  const changeFirst = () => {
+    orderList[0].name = '小張'
+  }
+
+  const changeOrder = () => {
+    orderList.reverse()
+  }
+
+  const insertPerson = () => {
+    orderList.splice(2, 0, '小李')
+  }
+
+  const changeAll = () => {
+    orderList.splice(0)
+    Object.assign(orderList, [ 
+    { name: '小李' }, 
+    { name: '小華' } , 
+    { name: '小美' } ])
+  }
+
+  // 監聽陣列第一個數值，僅替換整體屬性才觸發
+  watch(() => orderList[0], (newValue, oldValue) => {
+    console.log('watch first', newValue, oldValue)
+  })
+
+  // 監聽陣列第一個數值(深度監聽)，更改任何屬性或物件皆觸發
+  watch(() => orderList[0], (newValue, oldValue) => {
+    console.log('watch first with deep', newValue, oldValue)
+  }, {
+    deep: true
+  })
+
+  // 監聽陣列第一個數值的name屬性
+  watch(() => orderList[0].name, (newValue, oldValue) => {
+    console.log('watch first name', newValue, oldValue)
+  })
+
+  // 深度監聽，有任何變更接觸發改變
+  watch(orderList, (newValue, oldValue) => {
+    console.log('watch all', newValue, oldValue)
+  })
+
+</script>
+
+```
+
+> 使用ref定義物件
+
 ```Javascript
+
+<template>
+  <div>
+    <h1>ref定義物件</h1>
+    <h2>{{ person.name }} is {{ person.age }} years old</h2>
+    <button @click="changeName">更改名字</button>
+    <button @click="changeAge">更改年齡</button>
+    <button @click="changePerson">換人</button>
+  </div>
+</template>
+
+<script setup>
+  import { ref, watch } from 'vue'
+
+  const person = ref({
+    name: 'Jackson',
+    gender: 'male',
+    age: 26
+  })
+
+  const changeName = () => {
+    person.value.name = 'Alex'
+  }
+
+  const changeAge = () => {
+    person.value.age++
+  }
+
+  const changePerson = () => {
+    person.value = { name: 'Ben', gender: 'male', age: 30 }
+  }
+
+  // 監聽name屬性變更
+  watch(() => person.value.name, (newValue, oldValue) => {
+    console.log('watch name', newValue, oldValue)
+  })
+
+  // 監聽age屬性變更
+  watch(() => person.value.age, (newValue, oldValue) => {
+    console.log('watch age', newValue, oldValue)
+  })
+
+  // 透過getter函數監聽整體物件，僅替換整體物件時才會觸發
+  watch(() => person.value, (newValue, oldValue) => {
+    console.log('watch all', newValue, oldValue)
+  })
+
+  // 深度監聽，有任何變更接觸發改變
+  watch(person, (newValue, oldValue) => {
+    console.log('watch all deep', newValue, oldValue)
+  }, {
+    deep: true
+  })
+
+</script>
+
+```
+
+> 使用reactive定義物件
+
+```JavaScript
 
 ```
 

@@ -85,6 +85,17 @@
     console.log(newValue, oldValue)
   })
 
+  /**
+   * 加入深度監聽的設定，修改任一索引或異動排序都會觸發
+   * 任一索引或異動排序 => 新舊數值為相同的
+   * 替換整個物件 => 新舊數值可看出差異
+  */
+  watch(orderList, (newValue, oldValue) => {
+    console.log(newValue, oldValue)
+  }, {
+    deep: true
+  })
+
 </script>
 
 ```
@@ -128,15 +139,137 @@
   watch(person, (newValue, oldValue) => {
     console.log(newValue, oldValue)
   })
+
+  /**
+   * 加入深度監聽的設定，修改任一屬性都會觸發
+   * 單純更改屬性 => 新舊數值為相同的
+   * 替換整個物件 => 新舊數值可看出差異
+  */
+  watch(person, (newValue, oldValue) => {
+    console.log(newValue, oldValue)
+  }, {
+    deep: true
+  })
+
 </script>
 
 ```
 
 ### 監聽使用`reactive`定義的屬性
 
+> 使用reactive定義陣列
+
+```JavaScript
+
+<template>
+  <div>
+    <h1>ref定義陣列</h1>
+    <h2>排隊順序為：{{ orderList.map(r => r.name).join('=>') }}</h2>
+    <button @click="changeFirst">替換第一位</button>
+    <button @click="changeOrder">更改順序</button>
+    <button @click="insertPerson">插隊</button>
+    <button @click="changeAll">替換隊伍</button>
+  </div>
+</template>
+
+<script setup>
+  import { reactive, watch } from 'vue'
+
+  const orderList = reactive([ 
+    { name: '小明' }, 
+    { name: '小華' } , 
+    { name: '小美' } ])
+
+  const changeFirst = () => {
+    orderList[0].name = '小張'
+  }
+
+  const changeOrder = () => {
+    orderList.reverse()
+  }
+
+  const insertPerson = () => {
+    orderList.splice(2, 0, '小李')
+  }
+
+  const changeAll = () => {
+    orderList.splice(0)
+    Object.assign(orderList, [ 
+    { name: '小李' }, 
+    { name: '小華' } , 
+    { name: '小美' } ])
+  }
+
+  // 使用reactive定義的數據使用watch時，預設會啟用深度監聽，可以透過配置項手動關閉
+  watch(orderList, (newValue, oldValue) => {
+    console.log('預設', newValue, oldValue)
+  })
+
+  watch(orderList, (newValue, oldValue) => {
+    console.log('關閉深度監聽', newValue, oldValue)
+  }, {
+    deep: false
+  })
+
+</script>
+
+```
+
+> 使用reactive定義物件
+
 ```Javascript
 
+<template>
+  <div>
+    <h1>{{ person.name }} is {{ person.age }} years old</h1>
+    <button @click="changeName">更改名字</button>
+    <button @click="changeAge">更改年齡</button>
+    <button @click="changeHeight">變矮</button>
+    <button @click="changePerson">換人</button>
+  </div>
+</template>
 
+<script setup>
+  import { reactive, watch } from 'vue'
+
+  const person = reactive({
+    name: 'Jackson',
+    gender: 'male',
+    age: 26,
+    shape: {
+      height: 178,
+      weight: 70
+    }
+  })
+
+  const changeName = () => {
+    person.name = 'Alex'
+  }
+
+  const changeAge = () => {
+    person.age++
+  }
+
+  const changeHeight = () => {
+    person.shape.height = 175
+  }
+
+  const changePerson = () => {
+    Object.assign(person, { name: 'Ben', gender: 'male', age: 30, shape: { height: 169, weight: 75 } })
+  }
+
+  // 使用reactive定義的數據使用watch時，預設會啟用深度監聽，可以透過配置項手動關閉
+  watch(person, (newValue, oldValue) => {
+    console.log('預設', newValue, oldValue)
+  })
+
+  
+  watch(person, (newValue, oldValue) => {
+    console.log('關閉深度監聽', newValue, oldValue)
+  }, {
+    deep: false
+  })
+</script>
 
 ```
 

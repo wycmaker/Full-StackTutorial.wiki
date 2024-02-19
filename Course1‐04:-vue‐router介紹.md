@@ -314,3 +314,72 @@ export default router
 </script>
 
 ```
+
+3. props: true：路由的`route.params`會視為組件的props進行參數的傳遞
+
+* router.js
+
+```JavaScript
+
+    {
+      path: '/about',
+      components: {
+        header: BasicHeader,
+        default: AboutPage
+      },
+      children: [
+        {
+          path: 'detail/:title/:content',
+          component: DetailPage,
+          props: true
+        }
+      ]
+    }
+
+```
+
+* AboutPage.vue
+
+```JavaScript
+
+<template>
+  <div>
+    <h1>關於我們頁面</h1>
+    <template v-for="item in itemList">
+      <router-link :to="`/about/detail/${item.title}/${item.content}`">{{ item.title }}</router-link>
+    </template>
+    <br/>
+    <router-view></router-view>
+  </div>
+</template>
+
+```
+
+* DetailPage.vue
+
+```JavaScript
+
+<template>
+  <div>
+    <h1>我是細節</h1>
+    <p>Title is {{ props.title }}</p> 
+    <p>Content is {{ props.content }}</p>
+  </div>
+</template>
+
+<script setup>
+  import { defineProps } from 'vue'
+
+  const props = defineProps({
+    title: {
+      type: String,
+      default: ''
+    },
+    content: {
+      type: String,
+      default: ''
+    }
+  })
+</script>
+
+```

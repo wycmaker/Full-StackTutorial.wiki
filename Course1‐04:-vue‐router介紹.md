@@ -28,6 +28,12 @@
 
 ## Router定義與使用
 
+> 安裝
+
+```shell
+npm install vue-router@4
+```
+
 > History mode
 
 ```JavaScript
@@ -81,6 +87,30 @@ const router = createRouter({
 })
 
 export default router
+
+```
+
+> 註冊Vue Router
+
+* main.js
+
+```JavaScript
+
+import router from './router'
+
+const app = createApp(App)
+
+app.use(router)
+
+```
+
+* App.vue
+
+```JavaScript
+
+<template>
+  <router-view></router-view>
+</template>
 
 ```
 

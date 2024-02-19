@@ -331,7 +331,10 @@ export default router
         {
           path: 'detail/:title/:content',
           component: DetailPage,
-          props: true
+          // 設定為true => 將route.params內容傳遞給組件定義的props
+          // props: true
+          // 透過函式指定要傳給組件props的內容
+          props: (route) => route.params
         }
       ]
     }

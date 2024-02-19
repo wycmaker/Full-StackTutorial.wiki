@@ -1,7 +1,7 @@
 # Outline
 * Vue Router介紹
 * hash與history模式
-* Router定義與使用
+* Router定義與使用 
 
 ## Vue Router介紹
 
@@ -141,4 +141,176 @@ export default router
 
 ```
 
+> 嵌套路由
 
+* AboutPage.vue
+
+```JavaScript
+
+<template>
+  <div>
+    <h1>關於我們頁面</h1>
+    <template v-for="item in itemList">
+      <router-link to="/about/detail">{{ item.title }}</router-link>
+    </template>
+    <br/>
+    <router-view></router-view>
+  </div>
+</template>
+
+<script setup>
+  import { ref } from 'vue'
+  import { RouterLink, RouterView } from 'vue-router'
+
+  const itemList = ref([
+    { title: 'item1', content: 'test1' },
+    { title: 'item2', content: 'test1' },
+    { title: 'item3', content: 'test1' },
+  ])
+</script>
+
+```
+
+* router/index.js
+
+```JavaScript
+
+import { createRouter, createWebHashHistory } from 'vue-router'
+
+// 引入路由頁面
+import BasicHeader from '@/layouts/BasicHeader.vue'
+import AboutPage from '@/components/AboutPage.vue'
+import DetailPage from '@/components/DetailPage.vue'
+const IndexPage = () => import('@/components/IndexPage.vue')
+
+const router = createRouter({
+  history: createWebHashHistory(),
+  routes: [
+    {
+      path: '/',
+      // component: IndexPage
+      components: {
+        header: BasicHeader,
+        default: IndexPage
+      }
+    },
+    {
+      path: '/about',
+      // component: AboutPage
+      components: {
+        header: BasicHeader,
+        default: AboutPage
+      },
+      children: [
+        {
+          path: 'detail',
+          component: DetailPage
+        }
+      ]
+    }
+  ]
+})
+
+export default router
+
+```
+
+> 傳遞參數的方法
+
+1. query：會在網址列上方產生QueryString，再透過`useRoute()`取得其中query中定義的資料
+
+* AboutPage.vue
+
+```JavaScript
+
+<template>
+  <div>
+    <h1>關於我們頁面</h1>
+    <template v-for="item in itemList">
+      <router-link :to="`/about/detail?title=${item.title}&content=${item.content}`">{{ item.title }}</router-link>
+    </template>
+    <br/>
+    <router-view></router-view>
+  </div>
+</template>
+
+```
+
+* Detail.vue
+
+```JavaScript
+
+<template>
+  <div>
+    <h1>我是細節</h1>
+    <p>Title is {{ route.query.title }}</p> 
+    <p>Content is {{ route.query.content }}</p>
+  </div>
+</template>
+
+<script setup>
+  import { useRoute } from 'vue-router'
+
+  const route = useRoute()
+</script>
+
+```
+
+2. params：會在路由定義時使用`:屬性`來定義params，再透過`useRoute()`取得其中params中定義的資料
+
+* router/index.js
+
+```JavaScript
+
+    {
+      path: '/about',
+      components: {
+        header: BasicHeader,
+        default: AboutPage
+      },
+      children: [
+        {
+          path: 'detail/:title/:content',
+          component: DetailPage
+        }
+      ]
+    }
+
+```
+
+* AboutPage.vue
+
+```JavaScript
+
+<template>
+  <div>
+    <h1>關於我們頁面</h1>
+    <template v-for="item in itemList">
+      <router-link :to="`/about/detail/${item.title}/${item.content}`">{{ item.title }}</router-link>
+    </template>
+    <br/>
+    <router-view></router-view>
+  </div>
+</template>
+
+```
+
+* DetailPage.vue
+
+```JavaScript
+
+<template>
+  <div>
+    <h1>我是細節</h1>
+    <p>Title is {{ route.params.title }}</p> 
+    <p>Content is {{ route.params.content }}</p>
+  </div>
+</template>
+
+<script setup>
+  import { useRoute } from 'vue-router'
+
+  const route = useRoute()
+</script>
+
+```

@@ -3,6 +3,7 @@
 * hash與history模式
 * Router定義與使用 
 
+# 內文
 ## Vue Router介紹
 
 > [Vue Router](https://router.vuejs.org/zh/introduction.html) 是 [Vue.js](https://cn.vuejs.org/) 的官方路由。 它與 Vue.js 核心深度集成，讓用 Vue.js 構建單頁應用變得輕而易舉，其功能包含：嵌套路由、動態路由、路由變數(param與query)、路由模式設定(hash mode與history mode)等。
@@ -386,3 +387,75 @@ export default router
 </script>
 
 ```
+
+> 透過程式控制路由
+
+1. router.push(...)：透過加入路由進行頁面的跳轉，使用此方式進行路由的跳轉，瀏覽器會加入歷史紀錄，因此可以進行上下頁的切換
+
+2. router.replace(...)：直接替換當前的網址，瀏覽器不會加入歷史紀錄，因此會無法做上下頁的切換
+
+```JavaScript
+
+<template>
+  <div>
+    <h1>關於我們頁面</h1>
+    <template v-for="item in itemList">
+      <!-- <router-link :to="`/about/detail/${item.title}/${item.content}`">{{ item.title }}</router-link> -->
+      <!-- <router-link :to="`/about/detail?title=${item.title}&content=${item.content}`">{{ item.title }}</router-link> -->
+      <button @click="changePage(item.title, item.content)">{{ item.title }}</button>
+    </template>
+    <br/>
+    <router-view></router-view>
+  </div>
+</template>
+
+<script setup>
+  import { ref } from 'vue'
+  import { RouterLink, RouterView, useRouter } from 'vue-router'
+
+  const itemList = ref([
+    { title: 'item1', content: 'test1' },
+    { title: 'item2', content: 'test2' },
+    { title: 'item3', content: 'test3' },
+  ])
+
+
+  const router = useRouter()
+  const changePage = (title, content) => {
+    if(title === 'item1') router.replace(`/about/detail/${title}/${content}`)
+    else router.push(`/about/detail/${title}/${content}`)
+  }
+</script>
+
+```
+
+3. router.go(number)：跳轉至指定的瀏覽紀錄，大於1則表示跳轉到後面的瀏覽紀錄，小於1則跳轉到之前的瀏覽紀錄
+
+```JavaScript
+
+<template>
+  <button @click="goForward">forward</button>
+  <button @click="goAfter">after</button>
+  <br/>
+  <router-view name="header"></router-view>
+  <router-view></router-view>
+</template>
+
+<script setup>
+import { RouterView, useRouter } from 'vue-router'
+
+const router = useRouter()
+
+const goForward = () => {
+  router.go(-1)
+}
+
+const goAfter = () => {
+  router.go(1)
+}
+</script>
+
+```
+
+# 課後練習
+

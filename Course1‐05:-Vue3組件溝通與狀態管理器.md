@@ -178,6 +178,98 @@
 
 ![0_A-v2bOBYw0QhtXhp](https://github.com/wycmaker/Full-StackTutorial/assets/55441312/fb44d504-d145-40e4-a896-98d6c5e631c1)
 
+> 安裝
+
+```shell
+
+npm install pinia
+
+```
+
+> 在main.js中註冊pinia服務
+
+```JavaScript
+
+import { createApp } from 'vue'
+import App from './App.vue'
+import { createPinia } from 'pinia'
+
+const app = createApp(App)
+
+const pinia = createPinia()
+app.use(pinia)
+
+app.mount('#app')
+
+```
+
+> 建立Pinia的store物件，通常會新增一個stores資料夾存放Pinia的store物件
+
+```
+
+import { defineStore } from 'pinia'
+
+export const userInformationStore = defineStore('informationStore', {
+  // 定義儲存的屬性
+  state: () => {
+    return {
+      information: {
+        title: '今天不想上班',
+        content: '每天工作都好多，什麼時候可以閒閒沒事做'
+      },
+      hitCount: 0
+    }
+  },
+  // 若為複雜結構，可以透過定義getters來簡化使用屬性資料時的寫法
+  getters: {
+    title: state => {
+      return state.information.title
+    },
+    content: state => {
+      return state.information.content
+    }
+  },
+  // 提供外不修改state中定義的屬性數值的方法
+  actions: {
+    updateInformationTitle(title) {
+      this.information.title = title
+    },
+    addHitCount() {
+      this.hitCount++
+    }
+  }
+})
+
+```
+
+> 實際使用
+
+```JavaScript
+
+<template>
+  <div :class="$style.parent">
+    <h1>我是父組件</h1>
+    <h3>title: {{ informationStore.title }}</h3>
+    <h3>content: {{ informationStore.content }}</h3>
+    <p>點擊次數：{{ informationStore.hitCount }}</p>
+    <button @click="addHitCount">點擊</button>
+  </div>
+</template>
+
+<script setup>
+  import { userInformationStore } from '@/stores/information-store.js'
+  import ChildComponent from '@/components/ChildComponent.vue'
+
+  const informationStore = userInformationStore()
+
+  const addHitCount = () => {
+    informationStore.addHitCount()
+  }
+  
+</script>
+
+```
+
 # 課後練習
 
 1. 建立一個父子組件關係，並透過Props與Emit進行屬性的傳遞與更新

@@ -209,7 +209,7 @@ app.mount('#app')
 
 import { defineStore } from 'pinia'
 
-export const userInformationStore = defineStore('informationStore', {
+export const useInformationStore = defineStore('informationStore', {
   // 定義儲存的屬性
   state: () => {
     return {
@@ -257,10 +257,10 @@ export const userInformationStore = defineStore('informationStore', {
 </template>
 
 <script setup>
-  import { userInformationStore } from '@/stores/information-store.js'
+  import { useInformationStore } from '@/stores/information-store.js'
   import ChildComponent from '@/components/ChildComponent.vue'
 
-  const informationStore = userInformationStore()
+  const informationStore = useInformationStore()
 
   const addHitCount = () => {
     informationStore.addHitCount()

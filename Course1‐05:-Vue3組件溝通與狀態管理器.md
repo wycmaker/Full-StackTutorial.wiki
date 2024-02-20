@@ -205,7 +205,7 @@ app.mount('#app')
 
 > 建立Pinia的store物件，通常會新增一個stores資料夾存放Pinia的store物件
 
-```
+```JavaScript
 
 import { defineStore } from 'pinia'
 

@@ -124,6 +124,56 @@
 
 ![vue3_provide-1](https://github.com/wycmaker/Full-StackTutorial/assets/55441312/1646bc18-4aa8-46e0-9b96-2ea13fb53d58)
 
+> 使用provide('key', 'value)來定義提供的屬性或方法
+
+```JavaScript
+
+  // 分開定義
+  provide('information', information)
+  provide('hitCount', hitCount)
+  provide('onUpdateInformationTitle', onUpdateInformationTitle)
+  provide('addHitCount', addHitCount)
+
+  // 定義成一個物件
+  provide('service', {
+    information: information,
+    hitCount: hitCount,
+    onUpdateInformationTitle: onUpdateInformationTitle,
+    addHitCount: addHitCount
+  })
+
+```
+
+> 使用inject('key')來注入屬性或方法，可直接在頁面上使用
+
+```JavaScript
+
+<template>
+  <div :class="$style.parent">
+    <h1>我是孫組件</h1>
+    <input type="text" v-model="information.title" @input="onUpdateInformationTitle(information.title)" />
+    <h3>title: {{ information.title }}</h3>
+    <h3>content: {{ information.content }}</h3>
+    <p>點擊次數：{{ hitCount }}</p>
+    <button @click="addHitCount">點擊</button>
+  </div>
+</template>
+
+<script setup>
+  import { inject } from 'vue'
+
+  // 分開注入
+  const information = inject('information')
+  const hitCount = inject('hitCount')
+  const onUpdateInformationTitle = inject('onUpdateInformationTitle')
+  const addHitCount = inject('addHitCount')
+
+  // 透過解構賦值取得對應的注入項目
+  const { information, hitCount, onUpdateInformationTitle, addHitCount } = inject('service')
+
+</script>
+```
+
 ## Pinia
 
 ![0_A-v2bOBYw0QhtXhp](https://github.com/wycmaker/Full-StackTutorial/assets/55441312/fb44d504-d145-40e4-a896-98d6c5e631c1)

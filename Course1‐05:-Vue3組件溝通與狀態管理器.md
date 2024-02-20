@@ -276,4 +276,4 @@ export const useInformationStore = defineStore('informationStore', {
 
 2. 建立一個三層式的組件關係(父 => 子 => 孫)，分別使用Props與Emit、Provide與Inject進行屬性的傳遞與更新
 
-3. 建立一個Pinia的狀態管理器，並實際應用於不同的組建中
+3. 建立一個Pinia的狀態管理器，並實際應用於不同的組件中

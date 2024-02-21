@@ -165,4 +165,73 @@ app.mount('#app')
 
 ```
 
+## @element-plus/icons-vue
+
+此套件是與Element-Plus套件搭配的icon組件庫，需要額外下載此套件才可使用
+
+> 安裝
+
+```powershell
+
+npm install @element-plus/icons-vue
+
+```
+
+> 註冊方式
+
+* 全局註冊
+
+```
+
+import { createApp } from 'vue'
+import App from './App.vue'
+
+import ElementPlus from 'element-plus'
+import 'element-plus/dist/index.css'
+// 引用需要的語系
+import znTw from 'element-plus/dist/locale/zh-tw.mjs'
+
+import * as ElementPlusIconsVue from '@element-plus/icons-vue'
+
+const app = createApp(App)
+
+app.use(ElementPlus, {
+  // 設定語系
+  locale: znTw
+})
+
+for (const [key, component] of Object.entries(ElementPlusIconsVue)) {
+  app.component(key, component)
+}
+
+app.mount('#app')
+
+```
+
+* 區域註冊
+
+```JavaScript
+
+<template>
+  <div>
+    <el-icon :size="20">
+      <Crop />
+    </el-icon>
+  </div>
+</template>
+
+<script setup>
+  import { Crop } from '@element-plus/icons-vue'
+</script>
+
+```
+
 # 課後練習
+
+1. 安裝element-plus與@element-plus/icons-vue並進行註冊
+
+2. 練習設定element-plus語系的兩種寫法
+
+3. 練習使用element-plus的ElMessage與ElLoading
+
+4. 練習在專案中使用icon

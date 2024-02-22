@@ -80,7 +80,7 @@ app.mount('#app')
 
 ```
 
-> 使用ElMessage方式
+> 使用ElMessageBox方式
 
 ```JavaScript
 
@@ -232,6 +232,6 @@ app.mount('#app')
 
 2. 練習設定element-plus語系的兩種寫法
 
-3. 練習使用element-plus的ElMessage與ElLoading
+3. 練習使用element-plus的ElMessageBox與ElLoading
 
 4. 練習在專案中使用icon
